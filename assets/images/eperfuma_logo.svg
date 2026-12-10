@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 1200 1000" role="img" aria-labelledby="title desc">
+  <title id="title">ePerfuma — Eau de Parfum</title>
+  <desc id="desc">Minimal deep-plum perfume bottle mark above the ePerfuma wordmark and Eau de Parfum tagline.</desc>
+  <g fill="none" stroke="#351326" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Bottle cap -->
+    <path d="M548 105 H652 Q660 105 660 113 V153 Q660 161 652 161 H548 Q540 161 540 153 V113 Q540 105 548 105 Z" stroke-width="10"/>
+    <path d="M562 162 V184 H638 V162" stroke-width="9"/>
+    <!-- Bottle silhouette -->
+    <path d="M500 420 C477 420 462 402 462 379 V255 C462 220 487 197 522 197 H678 C713 197 738 220 738 255" stroke-width="11"/>
+    <path d="M738 318 V379 C738 402 723 420 700 420" stroke-width="11"/>
+    <!-- Flowing scent / signature swoosh -->
+    <path d="M488 386 C548 422 585 400 626 345 C669 287 716 257 802 253 C737 276 695 310 656 356 C606 415 553 451 503 424" fill="#351326" stroke="none"/>
+  </g>
+  <text x="600" y="650" text-anchor="middle" fill="#351326" font-family="'Bodoni 72', 'Didot', 'Bodoni MT', 'Times New Roman', serif" font-size="174" font-weight="400" letter-spacing="-5">ePerfuma</text>
+  <g fill="none" stroke="#351326" stroke-width="2.5">
+    <path d="M270 760 H430"/>
+    <path d="M770 760 H930"/>
+  </g>
+  <text x="600" y="775" text-anchor="middle" fill="#351326" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" letter-spacing="10">EAU DE PARFUM</text>
+</svg>

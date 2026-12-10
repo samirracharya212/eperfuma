@@ -3,8 +3,48 @@ import 'package:flutter/material.dart';
 import 'dashboard_page.dart';
 import 'login_page.dart';
 
-class SignupPage extends StatelessWidget {
+class SignupPage extends StatefulWidget {
   const SignupPage({super.key});
+
+  @override
+  State<SignupPage> createState() => _SignupPageState();
+}
+
+class _SignupPageState extends State<SignupPage> {
+
+  final fullnameController = TextEditingController();
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
+
+  void signup() {
+    if (fullnameController.text.trim().isEmpty ||
+        emailController.text.trim().isEmpty ||
+        passwordController.text.isEmpty) {
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please fill in all fields'),
+          backgroundColor: Colors.red,
+        ),
+      );
+
+    } else {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const DashboardPage(),
+        ),
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    fullnameController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +58,6 @@ class SignupPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
 
-                // App name
                 const Center(
                   child: Text(
                     'ePerfuma',
@@ -32,7 +71,6 @@ class SignupPage extends StatelessWidget {
 
                 const SizedBox(height: 50),
 
-                // Fullname
                 const Text(
                   'Fullname',
                   style: TextStyle(
@@ -44,6 +82,7 @@ class SignupPage extends StatelessWidget {
                 const SizedBox(height: 8),
 
                 TextField(
+                  controller: fullnameController,
                   style: const TextStyle(
                     color: Colors.white,
                   ),
@@ -59,7 +98,6 @@ class SignupPage extends StatelessWidget {
 
                 const SizedBox(height: 20),
 
-                // Email
                 const Text(
                   'Email',
                   style: TextStyle(
@@ -71,6 +109,7 @@ class SignupPage extends StatelessWidget {
                 const SizedBox(height: 8),
 
                 TextField(
+                  controller: emailController,
                   keyboardType: TextInputType.emailAddress,
                   style: const TextStyle(
                     color: Colors.white,
@@ -87,7 +126,6 @@ class SignupPage extends StatelessWidget {
 
                 const SizedBox(height: 20),
 
-                // Password
                 const Text(
                   'Password',
                   style: TextStyle(
@@ -99,6 +137,7 @@ class SignupPage extends StatelessWidget {
                 const SizedBox(height: 8),
 
                 TextField(
+                  controller: passwordController,
                   obscureText: true,
                   style: const TextStyle(
                     color: Colors.white,
@@ -115,20 +154,11 @@ class SignupPage extends StatelessWidget {
 
                 const SizedBox(height: 35),
 
-                // Sign Up button
                 SizedBox(
                   width: double.infinity,
                   height: 50,
                   child: ElevatedButton(
-                    onPressed: () {
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              const DashboardPage(),
-                        ),
-                      );
-                    },
+                    onPressed: signup,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFFF4B978),
                       foregroundColor: const Color(0xFF211F3D),
@@ -147,15 +177,13 @@ class SignupPage extends StatelessWidget {
 
                 const SizedBox(height: 15),
 
-                // Login navigation
                 Center(
                   child: TextButton(
                     onPressed: () {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) =>
-                              const LoginPage(),
+                          builder: (context) => const LoginPage(),
                         ),
                       );
                     },
@@ -177,3 +205,4 @@ class SignupPage extends StatelessWidget {
     );
   }
 }
+

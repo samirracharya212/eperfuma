@@ -17,17 +17,24 @@ class _SignupPageState extends State<SignupPage> {
   final passwordController = TextEditingController();
 
   void signup() {
-    if (fullnameController.text.trim().isEmpty ||
-        emailController.text.trim().isEmpty ||
-        passwordController.text.isEmpty) {
+    String fullname = fullnameController.text.trim();
+    String email = emailController.text.trim();
+    String password = passwordController.text;
 
+    if (fullname.isEmpty || email.isEmpty || password.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Please fill in all fields'),
           backgroundColor: Colors.red,
         ),
       );
-
+    } else if (!email.contains('@') || !email.contains('.')) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please enter a valid email address'),
+          backgroundColor: Colors.red,
+        ),
+      );
     } else {
       Navigator.pushReplacement(
         context,
@@ -58,6 +65,7 @@ class _SignupPageState extends State<SignupPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
 
+                // App name
                 const Center(
                   child: Text(
                     'ePerfuma',
@@ -71,6 +79,7 @@ class _SignupPageState extends State<SignupPage> {
 
                 const SizedBox(height: 50),
 
+                // Fullname
                 const Text(
                   'Fullname',
                   style: TextStyle(
@@ -98,6 +107,7 @@ class _SignupPageState extends State<SignupPage> {
 
                 const SizedBox(height: 20),
 
+                // Email
                 const Text(
                   'Email',
                   style: TextStyle(
@@ -126,6 +136,7 @@ class _SignupPageState extends State<SignupPage> {
 
                 const SizedBox(height: 20),
 
+                // Password
                 const Text(
                   'Password',
                   style: TextStyle(
@@ -154,6 +165,7 @@ class _SignupPageState extends State<SignupPage> {
 
                 const SizedBox(height: 35),
 
+                // Sign Up button
                 SizedBox(
                   width: double.infinity,
                   height: 50,
@@ -177,6 +189,7 @@ class _SignupPageState extends State<SignupPage> {
 
                 const SizedBox(height: 15),
 
+                // Login navigation
                 Center(
                   child: TextButton(
                     onPressed: () {
@@ -205,4 +218,3 @@ class _SignupPageState extends State<SignupPage> {
     );
   }
 }
-

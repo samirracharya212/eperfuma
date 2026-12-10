@@ -16,16 +16,23 @@ class _LoginPageState extends State<LoginPage> {
   final passwordController = TextEditingController();
 
   void login() {
-    if (emailController.text.trim().isEmpty ||
-        passwordController.text.isEmpty) {
+    String email = emailController.text.trim();
+    String password = passwordController.text;
 
+    if (email.isEmpty || password.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Please enter email and password'),
           backgroundColor: Colors.red,
         ),
       );
-
+    } else if (!email.contains('@') || !email.contains('.')) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please enter a valid email address'),
+          backgroundColor: Colors.red,
+        ),
+      );
     } else {
       Navigator.pushReplacement(
         context,
@@ -55,6 +62,7 @@ class _LoginPageState extends State<LoginPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
 
+                // App name
                 const Center(
                   child: Text(
                     'ePerfuma',
@@ -68,6 +76,7 @@ class _LoginPageState extends State<LoginPage> {
 
                 const SizedBox(height: 8),
 
+                // Subtitle
                 const Center(
                   child: Text(
                     'Sign in to save favourites and track orders.',
@@ -80,6 +89,7 @@ class _LoginPageState extends State<LoginPage> {
 
                 const SizedBox(height: 35),
 
+                // Email
                 const Text(
                   'Email',
                   style: TextStyle(
@@ -108,6 +118,7 @@ class _LoginPageState extends State<LoginPage> {
 
                 const SizedBox(height: 20),
 
+                // Password
                 const Text(
                   'Password',
                   style: TextStyle(
@@ -136,6 +147,7 @@ class _LoginPageState extends State<LoginPage> {
 
                 const SizedBox(height: 15),
 
+                // Sign In button
                 SizedBox(
                   width: double.infinity,
                   height: 54,
@@ -159,6 +171,7 @@ class _LoginPageState extends State<LoginPage> {
 
                 const SizedBox(height: 12),
 
+                // Continue as guest
                 SizedBox(
                   width: double.infinity,
                   height: 55,
@@ -180,12 +193,15 @@ class _LoginPageState extends State<LoginPage> {
                         borderRadius: BorderRadius.circular(30),
                       ),
                     ),
-                    child: const Text('Continue as guest'),
+                    child: const Text(
+                      'Continue as guest',
+                    ),
                   ),
                 ),
 
                 const SizedBox(height: 15),
 
+                // Signup text
                 const Center(
                   child: Text(
                     'Don’t have an account?',
@@ -198,6 +214,7 @@ class _LoginPageState extends State<LoginPage> {
 
                 const SizedBox(height: 8),
 
+                // Signup navigation
                 Center(
                   child: TextButton(
                     onPressed: () {

@@ -1,5 +1,7 @@
 
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import 'dashboard_page.dart';
 import 'signup_page.dart';
 
@@ -11,7 +13,6 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
 
@@ -61,7 +62,6 @@ class _LoginPageState extends State<LoginPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
                 // App name
                 const Center(
                   child: Text(
@@ -193,9 +193,7 @@ class _LoginPageState extends State<LoginPage> {
                         borderRadius: BorderRadius.circular(30),
                       ),
                     ),
-                    child: const Text(
-                      'Continue as guest',
-                    ),
+                    child: const Text('Continue as guest'),
                   ),
                 ),
 
@@ -226,7 +224,7 @@ class _LoginPageState extends State<LoginPage> {
                       );
                     },
                     child: const Text(
-                      'SignUp',
+                      'Sign Up',
                       style: TextStyle(
                         color: Color(0xFFA9A5C4),
                         fontSize: 14,
@@ -234,7 +232,6 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                   ),
                 ),
-
               ],
             ),
           ),

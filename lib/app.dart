@@ -1,5 +1,5 @@
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'pages/splash_page.dart';
 
 class MyApp extends StatelessWidget {

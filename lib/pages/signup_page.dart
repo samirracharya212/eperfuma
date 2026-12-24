@@ -1,5 +1,6 @@
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'dashboard_page.dart';
 import 'login_page.dart';
 
@@ -11,7 +12,6 @@ class SignupPage extends StatefulWidget {
 }
 
 class _SignupPageState extends State<SignupPage> {
-
   final fullnameController = TextEditingController();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
@@ -64,7 +64,6 @@ class _SignupPageState extends State<SignupPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
                 // App name
                 const Center(
                   child: Text(
@@ -209,7 +208,6 @@ class _SignupPageState extends State<SignupPage> {
                     ),
                   ),
                 ),
-
               ],
             ),
           ),

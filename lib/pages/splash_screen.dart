@@ -1,5 +1,7 @@
 
 import 'package:eperfuma/pages/onboarding_page.dart';
+import 'package:eperfuma/utils/app_color.dart';
+import 'package:eperfuma/utils/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -35,32 +37,17 @@ class _SplashScreenState extends State<SplashScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-
-              const Text(
-                'ePerfuma',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 32,
-                  fontStyle: FontStyle.italic,
-                ),
-              ),
-
+              Text('ePerfuma', style: AppTheme.logo.copyWith(fontSize: 56)),
               const SizedBox(height: 10),
-
               const Text(
                 'Discover your signature scent',
-                style: TextStyle(
-                  color: Color(0xFFA9A5C4),
-                  fontSize: 13,
-                ),
+                style: AppTheme.body,
               ),
-
-              const SizedBox(height: 20),
-
+              const SizedBox(height: 28),
               const CircularProgressIndicator(
-                color: Color(0xFFF4B978),
+                color: AppColor.ink,
+                strokeWidth: 2,
               ),
-
             ],
           ),
         ),

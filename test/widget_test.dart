@@ -21,11 +21,11 @@ void main() {
   testWidgets('onboarding steps through to registration', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: OnboardingPage()));
 
-    await tester.tap(find.text('Next'));
+    await tester.tap(find.text('NEXT'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Next'));
+    await tester.tap(find.text('NEXT'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Get Started'));
+    await tester.tap(find.text('GET STARTED'));
     await tester.pumpAndSettle();
 
     expect(find.byType(RegistrationPage), findsOneWidget);

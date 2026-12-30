@@ -1,6 +1,9 @@
 
 import 'package:eperfuma/models/onboarding_model.dart';
 import 'package:eperfuma/pages/registration_page.dart';
+import 'package:eperfuma/utils/app_color.dart';
+import 'package:eperfuma/utils/app_theme.dart';
+import 'package:eperfuma/widgets/my_button_widget.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -80,7 +83,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 child: const Text(
                   'Skip',
                   style: TextStyle(
-                    color: Color(0xFFA9A5C4),
+                    color: AppColor.mutedText,
                   ),
                 ),
               ),
@@ -118,21 +121,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
               padding: const EdgeInsets.symmetric(
                 horizontal: 25,
               ),
-              child: SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: ElevatedButton(
-                  onPressed: nextPage,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Color(0xFFF4B978),
-                    foregroundColor: Color(0xFF211F3D),
-                  ),
-                  child: Text(
-                    currentPage == _items.length - 1
-                        ? 'Get Started'
-                        : 'Next',
-                  ),
-                ),
+              child: MyButtonWidget(
+                text: currentPage == _items.length - 1
+                    ? 'Get Started'
+                    : 'Next',
+                onPressed: nextPage,
               ),
             ),
 
@@ -152,8 +145,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
       width: currentPage == index ? 22 : 8,
       decoration: BoxDecoration(
         color: currentPage == index
-            ? Color(0xFFF4B978)
-            : Color(0xFFA9A5C4),
+            ? AppColor.ink
+            : AppColor.border,
         borderRadius: BorderRadius.circular(10),
       ),
     );
@@ -170,15 +163,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
           Container(
             height: 200,
             width: 200,
-            decoration: BoxDecoration(
-              color: Color(0xFF302D58),
-              borderRadius: BorderRadius.circular(25),
-            ),
+            color: AppColor.card,
             child: SvgPicture.asset(
               'assets/images/eperfuma_logo.svg',
               width: 150,
               height: 150,
-              fit: BoxFit.contain,
             ),
           ),
 
@@ -187,11 +176,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
           Text(
             item.title,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-            ),
+            style: AppTheme.heading,
           ),
 
           const SizedBox(height: 15),
@@ -199,11 +184,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
           Text(
             item.description,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: Color(0xFFA9A5C4),
-              fontSize: 14,
-              height: 1.6,
-            ),
+            style: AppTheme.body,
           ),
 
         ],

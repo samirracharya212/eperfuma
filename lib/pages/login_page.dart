@@ -1,9 +1,14 @@
-
-
+import 'package:eperfuma/models/login_model.dart';
+import 'package:eperfuma/pages/dashboard_page.dart';
+import 'package:eperfuma/pages/registration_page.dart';
+import 'package:eperfuma/utils/app_color.dart';
+import 'package:eperfuma/utils/my_snackbar.dart';
+import 'package:eperfuma/utils/validators.dart';
+import 'package:eperfuma/widgets/auth_header_widget.dart';
+import 'package:eperfuma/widgets/my_button_widget.dart';
+import 'package:eperfuma/widgets/my_outlined_button_widget.dart';
+import 'package:eperfuma/widgets/my_text_form_field.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'dashboard_page.dart';
-import 'signup_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -13,226 +18,113 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final emailController = TextEditingController();
-  final passwordController = TextEditingController();
+  // Hardcoded user until the backend is connected.
+  static const _demoUser = LoginModel(
+    email: 'user@eperfuma.com',
+    password: 'perfume123',
+  );
 
-  void login() {
-    String email = emailController.text.trim();
-    String password = passwordController.text;
-
-    if (email.isEmpty || password.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please enter email and password'),
-          backgroundColor: Colors.red,
-        ),
-      );
-    } else if (!email.contains('@') || !email.contains('.')) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please enter a valid email address'),
-          backgroundColor: Colors.red,
-        ),
-      );
-    } else {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(
-          builder: (context) => const DashboardPage(),
-        ),
-      );
-    }
-  }
+  final _formKey = GlobalKey<FormState>();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
 
   @override
   void dispose() {
-    emailController.dispose();
-    passwordController.dispose();
+    _emailController.dispose();
+    _passwordController.dispose();
     super.dispose();
+  }
+
+  void _login() {
+    if (!_formKey.currentState!.validate()) return;
+
+    FocusScope.of(context).unfocus();
+
+    final login = LoginModel(
+      email: _emailController.text.trim(),
+      password: _passwordController.text,
+    );
+
+    if (login.email != _demoUser.email ||
+        login.password != _demoUser.password) {
+      mySnackBar(context, 'Invalid email or password', type: SnackType.error);
+      return;
+    }
+
+    mySnackBar(context, 'Login successful');
+    _goToDashboard();
+  }
+
+  void _goToDashboard() {
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(builder: (_) => const DashboardPage()),
+    );
+  }
+
+  void _goToRegistration() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const RegistrationPage()),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF211F3D),
+      backgroundColor: AppColor.background,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(25),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // App name
-                const Center(
-                  child: Text(
-                    'ePerfuma',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 28,
-                      fontStyle: FontStyle.italic,
-                    ),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const AuthHeaderWidget(
+                    subtitle: 'Sign in to save favourites and track orders.',
                   ),
-                ),
-
-                const SizedBox(height: 8),
-
-                // Subtitle
-                const Center(
-                  child: Text(
-                    'Sign in to save favourites and track orders.',
-                    style: TextStyle(
-                      color: Color(0xFFA9A5C4),
-                      fontSize: 14,
-                    ),
+                  const SizedBox(height: 35),
+                  MyTextFormField(
+                    controller: _emailController,
+                    labelText: 'Email',
+                    keyboardType: TextInputType.emailAddress,
+                    validator: Validators.email,
                   ),
-                ),
-
-                const SizedBox(height: 35),
-
-                // Email
-                const Text(
-                  'Email',
-                  style: TextStyle(
-                    color: Color(0xFFA9A5C4),
-                    fontSize: 12,
+                  const SizedBox(height: 20),
+                  MyTextFormField(
+                    controller: _passwordController,
+                    labelText: 'Password',
+                    obscureText: true,
+                    validator: Validators.password,
                   ),
-                ),
-
-                const SizedBox(height: 8),
-
-                TextField(
-                  controller: emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  style: const TextStyle(
-                    color: Colors.white,
+                  const SizedBox(height: 15),
+                  MyButtonWidget(text: 'Sign in', onPressed: _login),
+                  const SizedBox(height: 12),
+                  MyOutlinedButtonWidget(
+                    text: 'Continue as guest',
+                    onPressed: _goToDashboard,
                   ),
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor: const Color(0xFF302D58),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide.none,
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: 20),
-
-                // Password
-                const Text(
-                  'Password',
-                  style: TextStyle(
-                    color: Color(0xFFA9A5C4),
-                    fontSize: 12,
-                  ),
-                ),
-
-                const SizedBox(height: 8),
-
-                TextField(
-                  controller: passwordController,
-                  obscureText: true,
-                  style: const TextStyle(
-                    color: Colors.white,
-                  ),
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor: const Color(0xFF302D58),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide.none,
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: 15),
-
-                // Sign In button
-                SizedBox(
-                  width: double.infinity,
-                  height: 54,
-                  child: ElevatedButton(
-                    onPressed: login,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFF4B978),
-                      foregroundColor: const Color(0xFF211F3D),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                    ),
-                    child: const Text(
-                      'Sign in',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: 12),
-
-                // Continue as guest
-                SizedBox(
-                  width: double.infinity,
-                  height: 55,
-                  child: OutlinedButton(
-                    onPressed: () {
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const DashboardPage(),
-                        ),
-                      );
-                    },
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: Colors.white,
-                      side: const BorderSide(
-                        color: Color(0xFF514D78),
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                    ),
-                    child: const Text('Continue as guest'),
-                  ),
-                ),
-
-                const SizedBox(height: 15),
-
-                // Signup text
-                const Center(
-                  child: Text(
+                  const SizedBox(height: 15),
+                  const Text(
                     'Don’t have an account?',
-                    style: TextStyle(
-                      color: Color(0xFFA9A5C4),
-                      fontSize: 14,
-                    ),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: AppColor.mutedText, fontSize: 14),
                   ),
-                ),
-
-                const SizedBox(height: 8),
-
-                // Signup navigation
-                Center(
-                  child: TextButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const SignupPage(),
+                  const SizedBox(height: 8),
+                  Center(
+                    child: TextButton(
+                      onPressed: _goToRegistration,
+                      child: const Text(
+                        'Sign Up',
+                        style: TextStyle(
+                          color: AppColor.mutedText,
+                          fontSize: 14,
                         ),
-                      );
-                    },
-                    child: const Text(
-                      'Sign Up',
-                      style: TextStyle(
-                        color: Color(0xFFA9A5C4),
-                        fontSize: 14,
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

@@ -1,6 +1,6 @@
 
+import 'package:eperfuma/pages/splash_screen.dart';
 import 'package:material_ui/material_ui.dart';
-import 'pages/splash_page.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -11,11 +11,16 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'ePerfuma',
 
+      // Turn off Android's stretch effect when scrolling past the end.
+      scrollBehavior: const MaterialScrollBehavior().copyWith(
+        overscroll: false,
+      ),
+
       theme: ThemeData(
         scaffoldBackgroundColor: Color(0xFF211F3D),
       ),
 
-      home: const SplashPage(),
+      home: const SplashScreen(),
     );
   }
 }

@@ -1,4 +1,4 @@
-
+import 'package:eperfuma/utils/app_color.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DashboardPage extends StatelessWidget {
@@ -7,8 +7,12 @@ class DashboardPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
-      body: SafeArea(
-        child: SizedBox.expand(),
+      backgroundColor: AppColor.background,
+      body: Center(
+        child: Text(
+          'Dashboard Page',
+          style: TextStyle(color: Colors.white, fontSize: 24),
+        ),
       ),
     );
   }

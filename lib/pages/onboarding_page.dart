@@ -1,7 +1,8 @@
 
-import 'package:material_ui/material_ui.dart';
+import 'package:eperfuma/models/onboarding_model.dart';
+import 'package:eperfuma/pages/registration_page.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'signup_page.dart';
+import 'package:material_ui/material_ui.dart';
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
@@ -11,13 +12,30 @@ class OnboardingPage extends StatefulWidget {
 }
 
 class _OnboardingPageState extends State<OnboardingPage> {
+  static const _items = [
+    OnboardingModel(
+      title: 'Discover Your Signature Scent',
+      description:
+          'Explore beautiful fragrances and find the perfect scent for you.',
+    ),
+    OnboardingModel(
+      title: 'Explore Your Favourite Brands',
+      description:
+          'Discover different perfume brands and fragrance collections.',
+    ),
+    OnboardingModel(
+      title: 'Shop Your Favourite Perfumes',
+      description:
+          'Find your favourite fragrances and enjoy a convenient shopping experience.',
+    ),
+  ];
 
   PageController controller = PageController();
 
   int currentPage = 0;
 
   void nextPage() {
-    if (currentPage < 2) {
+    if (currentPage < _items.length - 1) {
       controller.nextPage(
         duration: const Duration(milliseconds: 300),
         curve: Curves.ease,
@@ -26,7 +44,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => const SignupPage(),
+          builder: (context) => const RegistrationPage(),
         ),
       );
     }
@@ -36,7 +54,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
-        builder: (context) => const SignupPage(),
+        builder: (context) => const RegistrationPage(),
       ),
     );
   }
@@ -80,25 +98,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 },
 
                 children: [
-
-                  // First page
-                  onboardingContent(
-                    'Discover Your Signature Scent',
-                    'Explore beautiful fragrances and find the perfect scent for you.',
-                  ),
-
-                  // Second page
-                  onboardingContent(
-                    'Explore Your Favourite Brands',
-                    'Discover different perfume brands and fragrance collections.',
-                  ),
-
-                  // Third page
-                  onboardingContent(
-                    'Shop Your Favourite Perfumes',
-                    'Find your favourite fragrances and enjoy a convenient shopping experience.',
-                  ),
-
+                  for (final item in _items) onboardingContent(item),
                 ],
               ),
             ),
@@ -107,9 +107,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                indicator(0),
-                indicator(1),
-                indicator(2),
+                for (var i = 0; i < _items.length; i++) indicator(i),
               ],
             ),
 
@@ -130,7 +128,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     foregroundColor: Color(0xFF211F3D),
                   ),
                   child: Text(
-                    currentPage == 2
+                    currentPage == _items.length - 1
                         ? 'Get Started'
                         : 'Next',
                   ),
@@ -162,10 +160,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
   }
 
   // Onboarding content
-  Widget onboardingContent(
-    String title,
-    String description,
-  ) {
+  Widget onboardingContent(OnboardingModel item) {
     return Padding(
       padding: const EdgeInsets.all(25),
       child: Column(
@@ -190,7 +185,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
           const SizedBox(height: 40),
 
           Text(
-            title,
+            item.title,
             textAlign: TextAlign.center,
             style: const TextStyle(
               color: Colors.white,
@@ -202,7 +197,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
           const SizedBox(height: 15),
 
           Text(
-            description,
+            item.description,
             textAlign: TextAlign.center,
             style: const TextStyle(
               color: Color(0xFFA9A5C4),

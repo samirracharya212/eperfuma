@@ -1,16 +1,13 @@
 import 'package:eperfuma/data/dummy_perfumes.dart';
 import 'package:eperfuma/utils/app_color.dart';
 import 'package:eperfuma/utils/app_theme.dart';
-import 'package:eperfuma/widgets/my_button_widget.dart';
 import 'package:eperfuma/widgets/perfume_grid_widget.dart';
 import 'package:eperfuma/widgets/perfume_image_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The Home tab of the dashboard.
+/// The content of the dashboard.
 class HomePage extends StatelessWidget {
-  const HomePage({super.key, required this.onShopAll});
-
-  final VoidCallback onShopAll;
+  const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -51,13 +48,6 @@ class HomePage extends StatelessWidget {
                 PerfumeImageWidget(
                   bottleColor: sauvage.bottleColor,
                   height: 300,
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: MyButtonWidget(
-                    text: 'Shop all perfumes',
-                    onPressed: onShopAll,
-                  ),
                 ),
               ],
             ),

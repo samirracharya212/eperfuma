@@ -1,4 +1,5 @@
 import 'package:eperfuma/utils/app_color.dart';
+import 'package:eperfuma/utils/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MyOutlinedButtonWidget extends StatelessWidget {
@@ -17,11 +18,11 @@ class MyOutlinedButtonWidget extends StatelessWidget {
       onPressed: onPressed,
       style: OutlinedButton.styleFrom(
         minimumSize: const Size.fromHeight(54),
-        foregroundColor: Colors.white,
+        foregroundColor: AppColor.ink,
         side: const BorderSide(color: AppColor.border),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+        shape: const RoundedRectangleBorder(),
       ),
-      child: Text(text),
+      child: Text(text.toUpperCase(), style: AppTheme.button),
     );
   }
 }

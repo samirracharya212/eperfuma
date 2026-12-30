@@ -1,4 +1,5 @@
 import 'package:eperfuma/utils/app_color.dart';
+import 'package:eperfuma/utils/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MyButtonWidget extends StatelessWidget {
@@ -13,11 +14,11 @@ class MyButtonWidget extends StatelessWidget {
       onPressed: onPressed,
       style: FilledButton.styleFrom(
         minimumSize: const Size.fromHeight(54),
-        backgroundColor: AppColor.gold,
-        foregroundColor: AppColor.background,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+        backgroundColor: AppColor.cream,
+        foregroundColor: AppColor.ink,
+        shape: const RoundedRectangleBorder(),
       ),
-      child: Text(text, style: const TextStyle(fontWeight: FontWeight.bold)),
+      child: Text(text.toUpperCase(), style: AppTheme.button),
     );
   }
 }

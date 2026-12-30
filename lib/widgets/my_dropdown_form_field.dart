@@ -1,4 +1,5 @@
 import 'package:eperfuma/utils/app_color.dart';
+import 'package:eperfuma/utils/app_theme.dart';
 import 'package:eperfuma/utils/input_decoration.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -22,10 +23,9 @@ class MyDropdownFormField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          labelText,
-          style: const TextStyle(color: AppColor.mutedText, fontSize: 12),
+          labelText.toUpperCase(),
+          style: AppTheme.fieldLabel,
         ),
-        const SizedBox(height: 8),
         DropdownButtonFormField<String>(
           items: [
             for (final item in items)
@@ -34,9 +34,13 @@ class MyDropdownFormField extends StatelessWidget {
           onChanged: onChanged,
           validator: validator,
           isExpanded: true,
-          dropdownColor: AppColor.card,
+          dropdownColor: AppColor.cream,
           iconEnabledColor: AppColor.mutedText,
-          style: const TextStyle(color: Colors.white, fontSize: 16),
+          style: const TextStyle(
+            fontFamily: AppTheme.sans,
+            color: AppColor.ink,
+            fontSize: 15,
+          ),
           decoration: myInputDecoration(),
         ),
       ],

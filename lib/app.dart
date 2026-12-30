@@ -1,5 +1,6 @@
 
 import 'package:eperfuma/pages/splash_screen.dart';
+import 'package:eperfuma/utils/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MyApp extends StatelessWidget {
@@ -16,9 +17,7 @@ class MyApp extends StatelessWidget {
         overscroll: false,
       ),
 
-      theme: ThemeData(
-        scaffoldBackgroundColor: Color(0xFF211F3D),
-      ),
+      theme: AppTheme.theme,
 
       home: const SplashScreen(),
     );

@@ -1,4 +1,4 @@
-import 'package:eperfuma/utils/app_color.dart';
+import 'package:eperfuma/utils/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AuthHeaderWidget extends StatelessWidget {
@@ -9,23 +9,12 @@ class AuthHeaderWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'ePerfuma',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 28,
-            fontStyle: FontStyle.italic,
-          ),
-        ),
+        Text('ePerfuma', style: AppTheme.logo.copyWith(fontSize: 52)),
         if (subtitle != null) ...[
           const SizedBox(height: 8),
-          Text(
-            subtitle!,
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColor.mutedText, fontSize: 14),
-          ),
+          Text(subtitle!, style: AppTheme.body),
         ],
       ],
     );

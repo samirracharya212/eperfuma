@@ -1,4 +1,5 @@
 import 'package:eperfuma/utils/app_color.dart';
+import 'package:eperfuma/utils/app_theme.dart';
 import 'package:eperfuma/utils/input_decoration.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -24,16 +25,15 @@ class MyTextFormField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          labelText,
-          style: const TextStyle(color: AppColor.mutedText, fontSize: 12),
+          labelText.toUpperCase(),
+          style: AppTheme.fieldLabel,
         ),
-        const SizedBox(height: 8),
         TextFormField(
           controller: controller,
           keyboardType: keyboardType,
           obscureText: obscureText,
           validator: validator,
-          style: const TextStyle(color: Colors.white),
+          style: const TextStyle(color: AppColor.ink, fontSize: 15),
           decoration: myInputDecoration(),
         ),
       ],

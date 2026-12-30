@@ -1,8 +1,8 @@
 import 'package:eperfuma/pages/dashboard_page.dart';
 import 'package:eperfuma/pages/login_page.dart';
-import 'package:eperfuma/utils/app_color.dart';
 import 'package:eperfuma/utils/validators.dart';
 import 'package:eperfuma/widgets/auth_header_widget.dart';
+import 'package:eperfuma/widgets/auth_link_widget.dart';
 import 'package:eperfuma/widgets/my_button_widget.dart';
 import 'package:eperfuma/widgets/my_dropdown_form_field.dart';
 import 'package:eperfuma/widgets/my_text_form_field.dart';
@@ -53,7 +53,6 @@ class _RegistrationPageState extends State<RegistrationPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.background,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -63,8 +62,11 @@ class _RegistrationPageState extends State<RegistrationPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const AuthHeaderWidget(),
-                  const SizedBox(height: 50),
+                  const AuthHeaderWidget(
+                    subtitle:
+                        'Create an account to save favourites and track orders.',
+                  ),
+                  const SizedBox(height: 35),
                   MyTextFormField(
                     controller: _fullnameController,
                     labelText: 'Full name',
@@ -119,17 +121,10 @@ class _RegistrationPageState extends State<RegistrationPage> {
                   const SizedBox(height: 35),
                   MyButtonWidget(text: 'Sign Up', onPressed: _register),
                   const SizedBox(height: 15),
-                  Center(
-                    child: TextButton(
-                      onPressed: _goToLogin,
-                      child: const Text(
-                        'Login',
-                        style: TextStyle(
-                          color: AppColor.mutedText,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ),
+                  AuthLinkWidget(
+                    question: 'Already have an account?',
+                    linkText: 'Log in',
+                    onPressed: _goToLogin,
                   ),
                 ],
               ),

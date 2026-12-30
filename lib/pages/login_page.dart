@@ -1,10 +1,10 @@
 import 'package:eperfuma/models/login_model.dart';
 import 'package:eperfuma/pages/dashboard_page.dart';
 import 'package:eperfuma/pages/registration_page.dart';
-import 'package:eperfuma/utils/app_color.dart';
 import 'package:eperfuma/utils/my_snackbar.dart';
 import 'package:eperfuma/utils/validators.dart';
 import 'package:eperfuma/widgets/auth_header_widget.dart';
+import 'package:eperfuma/widgets/auth_link_widget.dart';
 import 'package:eperfuma/widgets/my_button_widget.dart';
 import 'package:eperfuma/widgets/my_outlined_button_widget.dart';
 import 'package:eperfuma/widgets/my_text_form_field.dart';
@@ -70,7 +70,6 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.background,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -105,23 +104,10 @@ class _LoginPageState extends State<LoginPage> {
                     onPressed: _goToDashboard,
                   ),
                   const SizedBox(height: 15),
-                  const Text(
-                    'Don’t have an account?',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: AppColor.mutedText, fontSize: 14),
-                  ),
-                  const SizedBox(height: 8),
-                  Center(
-                    child: TextButton(
-                      onPressed: _goToRegistration,
-                      child: const Text(
-                        'Sign Up',
-                        style: TextStyle(
-                          color: AppColor.mutedText,
-                          fontSize: 14,
-                        ),
-                      ),
-                    ),
+                  AuthLinkWidget(
+                    question: 'Don’t have an account?',
+                    linkText: 'Sign up',
+                    onPressed: _goToRegistration,
                   ),
                 ],
               ),

@@ -3,10 +3,16 @@ import 'package:material_ui/material_ui.dart';
 class AppColor {
   AppColor._();
 
-  static const Color background = Color(0xFF211F3D);
-  static const Color card = Color(0xFF302D58);
-  static const Color gold = Color(0xFFF4B978);
-  static const Color mutedText = Color(0xFFA9A5C4);
-  static const Color border = Color(0xFF514D78);
-  static const Color error = Color(0xFFFF8A80);
+  /// Background of the auth pages, headers and navigation.
+  static const Color sand = Color(0xFFD8C4A6);
+
+  /// Background of the content pages.
+  static const Color page = Color(0xFFE5E1DC);
+  static const Color card = Color(0xFFE6DBC3);
+  static const Color cream = Color(0xFFF6F0E7);
+  static const Color bronze = Color(0xFFC4A680);
+  static const Color ink = Color(0xFF2A1C15);
+  static const Color mutedText = Color(0xFF5F4F49);
+  static const Color border = Color(0xFFB09B83);
+  static const Color error = Color(0xFF9B2C1F);
 }

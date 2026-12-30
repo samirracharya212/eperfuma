@@ -35,7 +35,7 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: RegistrationPage()));
 
     Future<void> submit() async {
-      final signUp = find.text('Sign Up');
+      final signUp = find.text('SIGN UP');
       // Let the scroll to the focused field finish before tapping.
       await tester.pumpAndSettle();
       await tester.ensureVisible(signUp);
@@ -91,7 +91,7 @@ void main() {
   testWidgets('login requires email and password', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: LoginPage()));
 
-    final signIn = find.text('Sign in');
+    final signIn = find.text('SIGN IN');
     await tester.ensureVisible(signIn);
     await tester.tap(signIn);
     await tester.pumpAndSettle();

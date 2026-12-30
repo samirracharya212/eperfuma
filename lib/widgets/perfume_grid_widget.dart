@@ -42,7 +42,7 @@ class _PerfumeCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        PerfumeImageWidget(bottleColor: perfume.bottleColor, height: 190),
+        PerfumeImageWidget(perfume: perfume, height: 190),
         const SizedBox(height: 10),
         Text(perfume.name, style: AppTheme.heading.copyWith(fontSize: 20)),
         const SizedBox(height: 2),

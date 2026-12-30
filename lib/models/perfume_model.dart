@@ -4,6 +4,7 @@ class PerfumeModel {
   const PerfumeModel({
     required this.name,
     required this.price,
+    required this.image,
     required this.bottleColor,
   });
 
@@ -12,7 +13,10 @@ class PerfumeModel {
   /// Price in rupees.
   final int price;
 
-  /// Colour of the placeholder bottle, until product photos are added.
+  /// Asset path of the product photo.
+  final String image;
+
+  /// Colour of the drawn bottle, shown when the photo is missing.
   final Color bottleColor;
 
   /// The price with thousands separators, e.g. "Rs 21,400".

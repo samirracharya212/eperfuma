@@ -63,8 +63,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const AuthHeaderWidget(
-                    subtitle:
-                        'Create an account to save favourites and track orders.',
+                    subtitle: 'Create an account to save favourites and track orders.',
                   ),
                   const SizedBox(height: 35),
                   MyTextFormField(

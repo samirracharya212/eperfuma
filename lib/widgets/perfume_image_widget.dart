@@ -1,19 +1,31 @@
+import 'package:eperfuma/models/perfume_model.dart';
 import 'package:eperfuma/utils/app_color.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A simple bottle drawing shown in place of a product photo.
+/// A perfume's photo, or a simple bottle drawing if the photo is missing.
 class PerfumeImageWidget extends StatelessWidget {
   const PerfumeImageWidget({
     super.key,
-    required this.bottleColor,
+    required this.perfume,
     required this.height,
   });
 
-  final Color bottleColor;
+  final PerfumeModel perfume;
   final double height;
 
   @override
   Widget build(BuildContext context) {
+    return Image.asset(
+      perfume.image,
+      height: height,
+      width: double.infinity,
+      fit: BoxFit.cover,
+      semanticLabel: perfume.name,
+      errorBuilder: (_, _, _) => _buildBottle(),
+    );
+  }
+
+  Widget _buildBottle() {
     final bottle = height * 0.7;
     return Container(
       height: height,
@@ -38,7 +50,7 @@ class PerfumeImageWidget extends StatelessWidget {
             width: bottle * 0.62,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: bottleColor,
+              color: perfume.bottleColor,
               borderRadius: BorderRadius.circular(bottle * 0.06),
             ),
             child: Container(

@@ -1,13 +1,16 @@
 import 'package:eperfuma/data/dummy_perfumes.dart';
 import 'package:eperfuma/utils/app_color.dart';
 import 'package:eperfuma/utils/app_theme.dart';
+import 'package:eperfuma/widgets/my_button_widget.dart';
 import 'package:eperfuma/widgets/perfume_grid_widget.dart';
 import 'package:eperfuma/widgets/perfume_image_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The content of the dashboard.
+/// The Home tab of the dashboard.
 class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+  const HomePage({super.key, required this.onShopAll});
+
+  final VoidCallback onShopAll;
 
   @override
   Widget build(BuildContext context) {
@@ -45,9 +48,13 @@ class HomePage extends StatelessWidget {
                     ],
                   ),
                 ),
-                PerfumeImageWidget(
-                  bottleColor: sauvage.bottleColor,
-                  height: 300,
+                const PerfumeImageWidget(perfume: sauvage, height: 300),
+                Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: MyButtonWidget(
+                    text: 'Shop all perfumes',
+                    onPressed: onShopAll,
+                  ),
                 ),
               ],
             ),
@@ -65,6 +72,13 @@ class HomePage extends StatelessWidget {
                 const PerfumeGridWidget(perfumes: bestsellers),
                 const SizedBox(height: 20),
                 const _FeaturedCard(),
+                const SizedBox(height: 28),
+                Text(
+                  'More perfumes',
+                  style: AppTheme.heading.copyWith(fontSize: 26),
+                ),
+                const SizedBox(height: 14),
+                const PerfumeGridWidget(perfumes: morePerfumes),
               ],
             ),
           ),
@@ -99,11 +113,8 @@ class _FeaturedCard extends StatelessWidget {
               ),
             ),
           ),
-          Expanded(
-            child: PerfumeImageWidget(
-              bottleColor: nauticaVoyage.bottleColor,
-              height: 170,
-            ),
+          const Expanded(
+            child: PerfumeImageWidget(perfume: nauticaVoyage, height: 170),
           ),
         ],
       ),
